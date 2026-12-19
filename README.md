@@ -16,3 +16,16 @@ An implementation of two-view 3D reconstruction from feature correspondences—c
 
 ```bash
 pip install -r requirements.txt
+
+# Two-view reconstruction
+python scripts/run_two_view.py \
+  --img1 data/image1.jpg \
+  --img2 data/image2.jpg \
+  --matches data/feature_points.npz \
+  --intrinsics data/intrinsics.npz
+
+# Custom multi-view reconstruction (COLMAP / pycolmap)
+python scripts/run_colmap_scene.py \
+  --images path/to/images \
+  --output colmap_output \
+  --gif custom_reconstruction.gif
