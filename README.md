@@ -16,3 +16,28 @@ An implementation of two-view 3D reconstruction from feature correspondences—c
 
 ```bash
 pip install -r requirements.txt
+```
+
+## Usage
+Run the scripts as modules from the repository root so the `src` package resolves.
+
+**Two-view reconstruction** (images, a `.npz` of matched points with `pts1` and `pts2`, and a `.npz` of intrinsics with `K1` and `K2`):
+```bash
+python -m scripts.run_two_view --img1 path/to/view1.jpg --img2 path/to/view2.jpg \
+    --matches path/to/matches.npz --intrinsics path/to/intrinsics.npz
+```
+
+**Multi-view SfM with COLMAP** (a folder of images; writes the reconstruction and a rotating point-cloud GIF):
+```bash
+python -m scripts.run_colmap_scene --images path/to/images --output colmap_output --gif custom_reconstruction.gif
+```
+
+## Repository Structure
+* `src/epipolar.py`: Fundamental matrix estimation with RANSAC, Essential matrix recovery, and pose decomposition.
+* `src/triangulation.py`: Linear triangulation and cheirality-based pose selection.
+* `src/visualization.py`: Match overlays, epipolar lines, and colored point cloud plots.
+* `scripts/run_two_view.py`: End-to-end two-view pipeline.
+* `scripts/run_colmap_scene.py`: Incremental SfM with `pycolmap`.
+
+## Author
+**Munkh-Irmuun Munkhbat** · [GitHub](https://github.com/Irmuun25) · [LinkedIn](https://linkedin.com/in/munkh-irmuun-munkhbat)
